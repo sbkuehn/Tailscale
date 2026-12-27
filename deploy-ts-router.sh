@@ -14,7 +14,7 @@ VM=${VM:-"ts-router"}              # VM name
 LOCATION=${LOCATION:-"westus"}     # Azure region
 
 # VM settings
-SIZE=${SIZE:-"Standard_B1ms"}      # VM size
+SIZE=${SIZE:-"Standard_B2ls_v2"}   # VM size
 IMAGE=${IMAGE:-"Ubuntu2204"}       # OS image
 ADMIN_USER=${ADMIN_USER:-"azureuser"}
 
