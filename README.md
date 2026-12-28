@@ -28,7 +28,7 @@ RG=myResourceGroup VNET=myVnet SUBNET=mySubnet VM=my-router LOCATION=westus ./de
 
 This creates:
 - A NIC in your specified subnet.
-- An Ubuntu VM (default size: `Standard_B1ms`) with SSH keys enabled.
+- An Ubuntu VM (default size: `Standard_B2ls_v2`) with SSH keys enabled.
 
 ---
 
