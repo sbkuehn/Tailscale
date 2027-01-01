@@ -25,13 +25,14 @@ echo "VNet: $VNET, Subnet: $SUBNET"
 echo "VM: $VM, Location: $LOCATION"
 echo "------------------------------------------------------"
 
-# Create NIC
+# Create NIC (IP forwarding lets the VM pass traffic for other machines)
 echo "Creating NIC: $NIC..."
 az network nic create \
   --resource-group "$RG" \
   --name "$NIC" \
   --vnet-name "$VNET" \
-  --subnet "$SUBNET"
+  --subnet "$SUBNET" \
+  --ip-forwarding true
 
 # Create VM
 echo "Creating VM: $VM..."
@@ -50,8 +51,7 @@ echo "Deployment complete!"
 echo "Next steps:"
 echo "1. SSH into the VM:"
 echo "   ssh $ADMIN_USER@<VM-Private-IP>"
-echo "2. Install Tailscale:"
-echo "   curl -fsSL https://tailscale.com/install.sh | sh"
-echo "   sudo tailscale up --authkey tskey-auth-REPLACE-ME --advertise-routes=<YOUR-SUBNET> --accept-routes"
+echo "2. Copy configure-tailscale.sh to the VM, then run:"
+echo "   TS_AUTHKEY=tskey-auth-REPLACE-ME TS_SUBNET=<YOUR-SUBNET> TS_HOSTNAME=$VM ./configure-tailscale.sh"
 echo "3. Approve routes in the Tailscale admin console."
 echo "------------------------------------------------------"

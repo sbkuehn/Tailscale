@@ -27,21 +27,22 @@ RG=myResourceGroup VNET=myVnet SUBNET=mySubnet VM=my-router LOCATION=westus ./de
 ```
 
 This creates:
-- A NIC in your specified subnet.
+- A NIC in your specified subnet, with IP forwarding turned on.
 - An Ubuntu VM (default size: `Standard_B2ls_v2`) with SSH keys enabled.
 
 ---
 
 ### 2. Configure Tailscale on the VM
-Once the VM is deployed, SSH into it and run `configure-tailscale-wus.sh`:
+Once the VM is deployed, SSH into it and run `configure-tailscale.sh`:
 
 ```bash
-chmod +x configure-tailscale-wus.sh
-TS_AUTHKEY=tskey-auth-xxxx TS_SUBNET=10.10.0.0/16 TS_HOSTNAME=sbk-wus-router01 ./configure-tailscale-wus.sh
+chmod +x configure-tailscale.sh
+TS_AUTHKEY=tskey-auth-xxxx TS_SUBNET=10.10.0.0/16 TS_HOSTNAME=sbk-wus-router01 ./configure-tailscale.sh
 ```
 
 This will:
 - Install the latest Tailscale client.
+- Turn on packet forwarding in Ubuntu.
 - Bring up the router with subnet routing enabled.
 - Advertise your Azure VNet CIDR to the tailnet.
 
